@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8099}        # an environment variable wins over the default: same jar in every environment
+  address: ${BIND_ADDRESS:127.0.0.1}   # this computer only: there is no login yet, so do not open it to the network
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:dividend}
+  jpa:
+    open-in-view: false     # lazy loading outside the service fails early instead of hiding slow queries
+    hibernate:
+      ddl-auto: validate    # Flyway owns the tables; Hibernate only checks that they match
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE  # MCP over normal HTTP, at /mcp
+        name: dividend-tracker
+        version: 0.1.0
+        instructions: Read-only demo portfolio with made-up companies. Not real market data.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true       # /actuator/health/liveness and /readiness, used by Kubernetes
