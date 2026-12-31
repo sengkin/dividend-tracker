@@ -1,3 +1,4 @@
 # Dividend Tracker
 
-A small Spring Boot API for tracking dividends. All data is made up.
+A Spring Boot API that tracks dividends for Malaysian investors. All data is made up.
+
