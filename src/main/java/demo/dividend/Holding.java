@@ -48,7 +48,7 @@ public class Holding {
 
     public BigDecimal totalDividends() {
         return dividends.stream()
-                .map(d -> d.getPerUnit().multiply(BigDecimal.valueOf(units)))
+                .map(d -> d.getPerUnit())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
