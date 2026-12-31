@@ -1,3 +1,4 @@
 # Dividend Tracker
 
-A small Spring Boot API for tracking dividends. All data is made up.
+A small Spring Boot API that calculates dividend income and yield. All data is made up.
+
