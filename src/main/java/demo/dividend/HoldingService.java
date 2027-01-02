@@ -41,6 +41,11 @@ public class HoldingService {
         return HoldingView.of(holding); // no save(): Hibernate writes the change at commit (dirty checking / cascade)
     }
 
+    @Transactional
+    public void delete(long id) {
+        repository.delete(find(id)); // cascade = ALL on Holding.dividends deletes the dividends too
+    }
+
     private Holding find(long id) {
         return repository.findById(id).orElseThrow(() -> new HoldingNotFoundException(id));
     }
